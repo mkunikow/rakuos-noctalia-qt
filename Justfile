@@ -162,14 +162,21 @@ rechunk $target_image=image_name $tag=default_tag:
     CHUNKED_IMAGE="$(podman pull "oci:${CHUNKAH_OUTPUT_DIR}/chunked")"
     podman tag "${CHUNKED_IMAGE}" "${target_image}:${tag}"
 
-# Split the image for smaller updates (Classical)!
+# Split the image for smaller updates (Classical, rpm-ostree).
+# Falls back to `rechunk` when the image does not ship /usr/bin/rpm-ostree.
 ostree-rechunk $target_image=image_name $tag=default_tag:
     #!/usr/bin/env bash
 
     set -xeuo pipefail
 
-    # Use the already-built local image to avoid pulling from a remote registry
+    # Use the already-built local image to avoid pulling from a remote registry.
     RPM_OSTREE_CHUNKER_IMAGE="localhost/${target_image}:${tag}"
+
+    if ! podman run --rm --pull=never --entrypoint /usr/bin/test "${RPM_OSTREE_CHUNKER_IMAGE}" -x /usr/bin/rpm-ostree; then
+        echo "Image ${target_image}:${tag} does not contain /usr/bin/rpm-ostree; falling back to chunkah rechunk." >&2
+        just rechunk "${target_image}" "${tag}"
+        exit 0
+    fi
 
     GRAPHROOT="$(podman info --format '{{ '{{.Store.GraphRoot}}' }}')"
 

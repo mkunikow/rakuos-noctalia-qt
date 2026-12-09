@@ -1,0 +1,6 @@
+[terminal]
+vt = 1
+
+[default_session]
+user = "greetd"
+command = "/usr/bin/noctalia-greeter-session -- --session umbriel"

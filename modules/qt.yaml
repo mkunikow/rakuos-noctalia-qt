@@ -1,0 +1,42 @@
+description: Qt desktop applications for Noctalia Qt
+packages:
+- ark
+- breeze-gtk
+- breeze-icon-theme
+- dolphin
+- fprintd-pam
+- kate
+- kcalc
+- kde-partitionmanager
+- kdegraphics-thumbnailers
+- kf6-kimageformats
+- kio-admin
+- koko
+- okular
+- qt6-qtimageformats
+- systemd-oomd-defaults
+- udisks2
+groups: []
+remove: []
+repos:
+  copr: []
+  rpm_urls: []
+  apt_lines: []
+  enable: []
+  import_keys: []
+remote_rpms: []
+local_rpms: []
+appimages: []
+flatpak_remotes: []
+flatpaks: []
+remove_flatpaks: []
+user_flatpak_remotes: []
+user_flatpaks: []
+user_remove_flatpaks: []
+files: []
+services: []
+first_boot_services: []
+scripts:
+  pre: null
+  post: null
+depends: []

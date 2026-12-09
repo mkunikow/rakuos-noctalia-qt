@@ -1,0 +1,9 @@
+# System fallback; a user config in ~/.config/umbriel takes precedence.
+[include]
+files = ["/usr/share/umbriel/config.toml"]
+
+[general]
+autostart = ["noctalia"]
+
+[keybinds]
+"Mod+Return" = { action = "spawn kitty", repeat = false }

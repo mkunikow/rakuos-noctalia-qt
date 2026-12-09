@@ -1,0 +1,13 @@
+name: rakuos-noctalia-qt
+base_image: quay.io/rakuos/rakuos-base:latest
+nvidia_base_image: null
+default_tag: latest
+enabled_modules:
+- base
+- shell
+- desktop
+- qt
+- finalize
+package_manager: dnf
+dotfiles: []
+overlay_backend: rum

@@ -1,0 +1,42 @@
+description: Noctalia Qt image logic migrated from rakuos-noctalia-qt-bak
+packages:
+- dcli-bootc
+groups: []
+remove: []
+repos:
+  copr:
+  - theblackdon/dcli-bootc
+  rpm_urls: []
+  apt_lines: []
+  enable: []
+  import_keys: []
+remote_rpms: []
+local_rpms: []
+appimages: []
+flatpak_remotes: []
+flatpaks: []
+remove_flatpaks: []
+user_flatpak_remotes: []
+user_flatpaks: []
+user_remove_flatpaks: []
+files:
+- etc/greetd/config.toml
+- etc/skel/.config/gtk-3.0/settings.ini
+- etc/skel/.config/gtk-4.0/settings.ini
+- etc/skel/.config/Kvantum/kvantum.kvconfig
+- etc/xdg/kdeglobals
+- etc/xdg/kwalletrc
+- etc/xdg/umbriel/config.toml
+- usr/share/Kvantum/OrigamiPaper/OrigamiPaper.kvconfig
+- usr/share/Kvantum/OrigamiPaper/OrigamiPaper.svg
+- usr/share/color-schemes/OrigamiPaperDark.colors
+- usr/share/color-schemes/OrigamiPaperLight.colors
+- usr/share/rakuos/packages.list
+- usr/share/rakuos/packages-live.list
+services:
+- bootc-fetch-apply-updates.timer
+first_boot_services: []
+scripts:
+  pre: null
+  post: null
+depends: []

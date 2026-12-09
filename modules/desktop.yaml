@@ -1,0 +1,48 @@
+description: Noctalia desktop stack packages
+packages:
+- noctalia
+- umbriel-nightly
+- xdg-desktop-portal-umbriel-nightly
+- noctalia-greeter
+- greetd
+- accountsservice
+- xdg-desktop-portal
+- xdg-desktop-portal-gtk
+- xorg-x11-server-Xwayland
+- wl-clipboard
+- pipewire-pulseaudio
+- wireplumber
+- nm-connection-editor
+- ghostty
+- kitty
+- neovim
+- qt6ct
+- qt5ct
+- adw-gtk3-theme
+groups: []
+remove: []
+repos:
+  copr: []
+  rpm_urls: []
+  apt_lines: []
+  enable: []
+  import_keys: []
+remote_rpms: []
+local_rpms: []
+appimages: []
+flatpak_remotes: []
+flatpaks: []
+remove_flatpaks: []
+user_flatpak_remotes: []
+user_flatpaks: []
+user_remove_flatpaks: []
+files: []
+services: []
+first_boot_services: []
+scripts:
+  pre: |
+    # Terra supplies Umbriel and Greeter; disabled again in noctalia-post-build.sh
+    rum config-manager --default --set-enabled terra
+    rum config-manager --default --set-enabled $(cat /usr/share/rakuos/rpmfusion-default-repos)
+  post: null
+depends: []
